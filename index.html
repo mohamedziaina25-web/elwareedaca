@@ -28,6 +28,7 @@
       background-color: var(--crimson);
       color: var(--cream);
       line-height: 1.7;
+      padding-bottom: 84px;
     }
 
     /* شريط علوي ثابت */
@@ -41,7 +42,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       border-bottom: 2px solid var(--gold);
       box-shadow: 0 2px 10px rgba(0,0,0,0.22);
     }
@@ -50,6 +51,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .logo-badge {
@@ -71,8 +73,36 @@
       display: block;
     }
 
-    .topbar-title { font-size: 1rem; font-weight: 800; line-height: 1.2; }
-    .topbar-sub { font-size: 0.72rem; opacity: 0.9; letter-spacing: 0.5px; }
+    .topbar-title { font-size: 0.98rem; font-weight: 800; line-height: 1.2; }
+    .topbar-sub { font-size: 0.7rem; opacity: 0.9; letter-spacing: 0.5px; }
+
+    .lang-switcher {
+      display: flex;
+      gap: 4px;
+      background-color: var(--crimson);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      background: transparent;
+      color: var(--cream);
+      border: none;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background-color: var(--cream);
+      color: var(--crimson-deep);
+    }
 
     .container { max-width: 900px; margin: 0 auto; padding: 0 16px; }
 
@@ -223,7 +253,7 @@
     .features-list { list-style: none; display: grid; gap: 12px; }
     .features-list li {
       background-color: #fff;
-      border-right: 4px solid var(--crimson);
+      border-inline-start: 4px solid var(--crimson);
       padding: 12px 16px;
       border-radius: 8px;
       font-weight: 600;
@@ -278,7 +308,7 @@
       color: var(--ink);
       border-radius: 16px;
       padding: 26px 22px;
-      border-right: 6px solid var(--gold);
+      border-inline-start: 6px solid var(--gold);
       margin-bottom: 34px;
     }
 
@@ -310,6 +340,18 @@
       color: var(--ink);
     }
 
+    .country-search {
+      margin-bottom: 8px;
+      border: 1.5px solid var(--gold) !important;
+    }
+
+    .country-count {
+      font-size: 0.8rem;
+      color: var(--cream);
+      opacity: 0.88;
+      margin-top: 6px;
+    }
+
     footer {
       background-color: var(--crimson-deep);
       color: var(--cream);
@@ -318,6 +360,30 @@
       font-size: 0.9rem;
       border-top: 2px solid var(--gold);
     }
+
+    /* زر واتساب ثابت في أسفل زاوية الشاشة */
+    .wa-fab {
+      position: fixed;
+      bottom: 18px;
+      inset-inline-end: 18px;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #25D366;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 12px 16px;
+      border-radius: 999px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.32);
+      border: 2px solid #fff;
+      transition: transform 0.15s ease;
+    }
+
+    .wa-fab:hover { transform: translateY(-2px); }
+    .wa-fab svg { width: 22px; height: 22px; flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -331,20 +397,26 @@
         </svg>
       </div>
       <div>
-        <div class="topbar-title">أكاديمية الوريد التعليمية</div>
+        <div class="topbar-title" data-i18n="brandTitle">أكاديمية الوريد التعليمية</div>
         <div class="topbar-sub">EL WAREED ACADEMY</div>
       </div>
+    </div>
+
+    <div class="lang-switcher" role="group" aria-label="Language switcher">
+      <button type="button" class="lang-btn active" data-lang="ar" onclick="setLang('ar')">العربية</button>
+      <button type="button" class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+      <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
     </div>
   </header>
 
   <section class="hero">
     <div class="container">
-      <div class="pill">مقرنا: ولاية البليدة · نوفّر لك الدراسة عن بُعد لجميع دول العالم</div>
-      <h1>نرتقي بالهمم في رحاب القرآن الكريم والعلوم الشرعية</h1>
-      <p>أكاديمية تعليمية متخصصة في تحفيظ القرآن الكريم بالقراءات والروايات المتواترة، وإعداد مرشدي الحج والعمرة بإشراف نخبة من الأساتذة المتقنين.</p>
+      <div class="pill" data-i18n="pill">التسجيل متاح للجزائر وجميع دول العالم · دراسة عن بُعد</div>
+      <h1 data-i18n="heroTitle">نرتقي بالهمم في رحاب القرآن الكريم والعلوم الشرعية</h1>
+      <p data-i18n="heroDesc">أكاديمية تعليمية متخصصة في تحفيظ القرآن الكريم بالقراءات والروايات المتواترة، وإعداد مرشدي الحج والعمرة بإشراف نخبة من الأساتذة المتقنين.</p>
       <div class="btn-stack">
-        <a class="btn btn-cream" href="#register-form">سجّل الآن في دفعة 2027</a>
-        <a class="btn btn-gold" href="https://t.me/elwareed_officiel" target="_blank" rel="noopener">المجموعة العامة على تلغرام</a>
+        <a class="btn btn-cream" href="#register-form" data-i18n="ctaRegister">سجّل الآن في دفعة 2027</a>
+        <a class="btn btn-gold" href="https://t.me/elwareed_officiel" target="_blank" rel="noopener" data-i18n="ctaTelegram">المجموعة العامة على تلغرام</a>
       </div>
     </div>
   </section>
@@ -353,118 +425,584 @@
     <section class="stats">
       <div class="stat-item">
         <div class="stat-num">151,000+</div>
-        <div class="stat-label">متابع على إنستغرام</div>
+        <div class="stat-label" data-i18n="statIg">متابع على إنستغرام</div>
       </div>
       <div class="stat-item">
         <div class="stat-num">220,000+</div>
-        <div class="stat-label">متابع على فيسبوك</div>
+        <div class="stat-label" data-i18n="statFb">متابع على فيسبوك</div>
       </div>
       <div class="stat-item">
-        <div class="stat-num">سنة واحدة</div>
-        <div class="stat-label">مدة مشروع ختم القرآن الكريم</div>
+        <div class="stat-num" data-i18n="statYearNum">سنة واحدة</div>
+        <div class="stat-label" data-i18n="statYearLabel">مدة مشروع ختم القرآن الكريم</div>
       </div>
       <div class="stat-item">
-        <div class="stat-num">3 عمرات</div>
-        <div class="stat-label">جوائز مجانية لأول ثلاث خاتمات</div>
+        <div class="stat-num" data-i18n="statUmrahNum">3 عمرات</div>
+        <div class="stat-label" data-i18n="statUmrahLabel">جوائز مجانية لأول ثلاث خاتمات</div>
       </div>
       <div class="stat-item">
-        <div class="stat-num">3 روايات</div>
-        <div class="stat-label">ورش · حفص · قالون</div>
+        <div class="stat-num" data-i18n="statRiwayatNum">3 روايات</div>
+        <div class="stat-label" data-i18n="statRiwayatLabel">ورش · حفص · قالون</div>
       </div>
     </section>
 
     <section class="project-banner">
-      <h2>مشروع ختم القرآن الكريم في سنة واحدة</h2>
+      <h2 data-i18n="projectBanner">مشروع ختم القرآن الكريم في سنة واحدة</h2>
       <div class="divider"></div>
       <div class="prize-card">
-        <h3>🏆 جائزة كبرى للمتميزات: عمرة مجانية لأول 3 خاتمات</h3>
-        <p>فرصة استثنائية لختم كتاب الله كاملاً في 12 شهراً من الحفظ والمتابعة بعد إتمام مرحلة التجويد، وتتويج الأوائل بعمرة هدية.</p>
+        <h3 data-i18n="prizeTitle">🏆 جائزة كبرى للمتميزات: عمرة مجانية لأول 3 خاتمات</h3>
+        <p data-i18n="prizeDesc">فرصة استثنائية لختم كتاب الله كاملاً في 12 شهراً من الحفظ والمتابعة بعد إتمام مرحلة التجويد، وتتويج الأوائل بعمرة هدية.</p>
       </div>
     </section>
 
     <section class="section-box">
-      <h2 class="section-heading">شرح تفصيلي لدورة مشروع الختم</h2>
-      <p class="project-desc">
-        يبدأ <strong>مشروع الختم</strong> بمرحلة تمهيدية تدرس فيها الطالبة <strong>أحكام التجويد من الصفر</strong> لمدة تقارب <strong>شهر إلى شهر ونصف</strong>، ثم تجتاز امتحاناً في أحكام التجويد؛ وإذا تحصلت على علامة تفوق <strong>70%</strong> تنتقل مباشرة إلى مشروع الختم، حيث تحفظ القرآن الكريم مع أستاذة مباشرة وتصحح لها الأستاذة التلاوة لمدة <strong>سنة كاملة</strong> تختم فيها القرآن، وإذا كانت من الثلاث الأوائل تحصل على <strong>عمرة هدية</strong>.
+      <h2 class="section-heading" data-i18n="khatmHeading">شرح تفصيلي لدورة مشروع الختم</h2>
+      <p class="project-desc" data-i18n="khatmDesc">
+        يبدأ مشروع الختم بمرحلة تمهيدية تدرس فيها الطالبة أحكام التجويد من الصفر لمدة تقارب شهر إلى شهر ونصف، ثم تجتاز امتحاناً في أحكام التجويد؛ وإذا تحصلت على علامة تفوق 70% تنتقل مباشرة إلى مشروع الختم، حيث تحفظ القرآن الكريم مع أستاذة مباشرة وتصحح لها الأستاذة التلاوة لمدة سنة كاملة تختم فيها القرآن، وإذا كانت من الثلاث الأوائل تحصل على عمرة هدية.
       </p>
       <ul class="features-list">
-        <li>المرحلة التمهيدية: دراسة أحكام التجويد من الصفر لمدة شهر إلى شهر ونصف تقريباً.</li>
-        <li>شرط الانتقال: اجتياز امتحان أحكام التجويد والحصول على علامة فوق 70%.</li>
-        <li>مرحلة الختم: حفظ القرآن مع أستاذة مباشرة وتصحيح التلاوة لمدة سنة كاملة لختم القرآن.</li>
-        <li>الجائزة: عمرة هدية لأول 3 خاتمات.</li>
+        <li data-i18n="feat1">المرحلة التمهيدية: دراسة أحكام التجويد من الصفر لمدة شهر إلى شهر ونصف تقريباً.</li>
+        <li data-i18n="feat2">شرط الانتقال: اجتياز امتحان أحكام التجويد والحصول على علامة فوق 70%.</li>
+        <li data-i18n="feat3">مرحلة الختم: حفظ القرآن مع أستاذة مباشرة وتصحيح التلاوة لمدة سنة كاملة لختم القرآن.</li>
+        <li data-i18n="feat4">الجائزة: عمرة هدية لأول 3 خاتمات.</li>
         <li>
-          إتاحة الحفظ عن بُعد بروايات:
+          <span data-i18n="featRiwayat">إتاحة الحفظ عن بُعد بروايات:</span>
           <div class="riwayat-grid">
-            <div class="riwaya-box">ورش عن نافع</div>
-            <div class="riwaya-box">حفص عن عاصم</div>
-            <div class="riwaya-box">قالون عن نافع</div>
+            <div class="riwaya-box" data-i18n="warsh">ورش عن نافع</div>
+            <div class="riwaya-box" data-i18n="hafs">حفص عن عاصم</div>
+            <div class="riwaya-box" data-i18n="qalun">قالون عن نافع</div>
           </div>
         </li>
-        <li>التسجيل متاح للطلبة من داخل الجزائر ومن كافة دول العالم.</li>
+        <li data-i18n="featGlobal">التسجيل متاح للطلبة من داخل الجزائر ومن كافة دول العالم.</li>
       </ul>
     </section>
 
     <section>
-      <h2 class="section-heading" style="color: #fff; margin-top: 10px;">البرامج والدورات التكوينية</h2>
+      <h2 class="section-heading" style="color: #fff; margin-top: 10px;" data-i18n="coursesHeading">البرامج والدورات التكوينية</h2>
       <div class="courses-grid">
         <article class="course-card">
-          <span class="tag">البرنامج القرآني</span>
-          <h3>مشروع الختم</h3>
-          <p>يبدأ بدراسة أحكام التجويد من الصفر (شهر إلى شهر ونصف) ثم امتحان فوق 70% للانتقال إلى الحفظ وتصحيح التلاوة مع أستاذة لمدة سنة كاملة، مع عمرة هدية لأول 3 خاتمات.</p>
-          <a class="btn btn-teal" href="https://wa.me/213562189734?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D9%81%D9%8A%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%A7%D9%84%D8%AE%D8%AA%D9%85" target="_blank" rel="noopener">التسجيل في مشروع الختم</a>
+          <span class="tag" data-i18n="tagKhatm">البرنامج القرآني</span>
+          <h3 data-i18n="courseKhatmTitle">مشروع الختم</h3>
+          <p data-i18n="courseKhatmDesc">يبدأ بدراسة أحكام التجويد من الصفر (شهر إلى شهر ونصف) ثم امتحان فوق 70% للانتقال إلى الحفظ وتصحيح التلاوة مع أستاذة لمدة سنة كاملة، مع عمرة هدية لأول 3 خاتمات.</p>
+          <a class="btn btn-teal" data-wa-program="مشروع الختم" href="https://wa.me/213562189734" target="_blank" rel="noopener" data-i18n="btnKhatm">التسجيل في مشروع الختم</a>
         </article>
 
         <article class="course-card">
-          <span class="tag">تكوين وتأهيل</span>
-          <h3>دورة مرشد حج وعمرة</h3>
-          <p>دورة شاملة لتأهيل المرشدين والمرشدات في فقه الحج والعمرة، وإدارة الأفواج، والإسعافات الأولية، ومهارات التواصل والإرشاد الميداني.</p>
-          <a class="btn btn-teal" href="https://wa.me/213562189734?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D9%81%D9%8A%20%D8%AF%D9%88%D8%B1%D8%A9%20%D9%85%D8%B1%D8%B4%D8%AF%20%D8%AD%D8%AC%20%D9%88%D8%B9%D9%85%D8%B1%D8%A9" target="_blank" rel="noopener">التسجيل في الدورة</a>
+          <span class="tag" data-i18n="tagGuide">تكوين وتأهيل</span>
+          <h3 data-i18n="courseGuideTitle">دورة مرشد حج وعمرة</h3>
+          <p data-i18n="courseGuideDesc">دورة شاملة لتأهيل المرشدين والمرشدات في فقه الحج والعمرة، وإدارة الأفواج، والإسعافات الأولية، ومهارات التواصل والإرشاد الميداني.</p>
+          <a class="btn btn-teal" data-wa-program="دورة مرشد حج وعمرة" href="https://wa.me/213562189734" target="_blank" rel="noopener" data-i18n="btnGuide">التسجيل في الدورة</a>
         </article>
       </div>
     </section>
 
     <section class="admin-card">
-      <h2 class="section-heading" style="text-align: right; margin-bottom: 12px;">إدارة الأكاديمية</h2>
-      <h3>تحت إشراف المديرة: الأستاذة غدير زنيمي</h3>
-      <p>نسعى في أكاديمية الوريد التعليمية إلى الجمع بين الأصالة الشرعية في التلقي والإتقان، وبين الأساليب التعليمية الحديثة التي تتيح لكل طالب علم أو راغب في حفظ كتاب الله الوصول إلى هدفه أينما كان.</p>
+      <h2 class="section-heading" style="text-align: start; margin-bottom: 12px;" data-i18n="adminHeading">إدارة الأكاديمية</h2>
+      <h3 data-i18n="adminDirector">تحت إشراف المديرة: الأستاذة غدير زنيمي</h3>
+      <p data-i18n="adminDesc">نسعى في أكاديمية الوريد التعليمية إلى الجمع بين الأصالة الشرعية في التلقي والإتقان، وبين الأساليب التعليمية الحديثة التي تتيح لكل طالب علم أو راغب في حفظ كتاب الله الوصول إلى هدفه أينما كان.</p>
     </section>
 
     <section id="register-form" class="form-card">
-      <h2>استمارة التسجيل الأولي</h2>
+      <h2 data-i18n="formTitle">استمارة التسجيل الأولي</h2>
       <form onsubmit="sendToWhatsApp(event)">
         <div class="field">
-          <label for="fullName">الاسم الكامل</label>
-          <input id="fullName" type="text" required placeholder="أدخل اسمك الكامل" />
+          <label for="fullName" data-i18n="labelName">الاسم الكامل</label>
+          <input id="fullName" type="text" required data-placeholder="phName" placeholder="أدخل اسمك الكامل" />
         </div>
         <div class="field">
-          <label for="program">البرنامج المطلوب</label>
+          <label for="program" data-i18n="labelProgram">البرنامج المطلوب</label>
           <select id="program">
-            <option value="مشروع الختم">مشروع الختم</option>
-            <option value="دورة مرشد حج وعمرة">دورة مرشد حج وعمرة</option>
+            <option value="مشروع الختم" data-i18n="optKhatm">مشروع الختم</option>
+            <option value="دورة مرشد حج وعمرة" data-i18n="optGuide">دورة مرشد حج وعمرة</option>
           </select>
         </div>
         <div class="field">
-          <label for="country">البلد</label>
-          <input id="country" type="text" value="الجزائر" required />
+          <label for="countrySearch" data-i18n="labelCountry">البلد (ابحث عن دولتك)</label>
+          <input id="countrySearch" class="country-search" type="search" data-placeholder="phCountrySearch" placeholder="اكتب اسم الدولة للبحث..." oninput="filterCountries()" />
+          <select id="country" required></select>
+          <div id="countryCount" class="country-count"></div>
         </div>
-        <button class="btn btn-cream" type="submit">إرسال طلب التسجيل عبر واتساب</button>
+        <button class="btn btn-cream" type="submit" data-i18n="btnSubmit">إرسال طلب التسجيل عبر واتساب</button>
       </form>
     </section>
   </main>
 
   <footer>
-    أكاديمية الوريد التعليمية — واتساب التسجيل: <span dir="ltr">0562189734</span> — تلغرام: <span dir="ltr">@elwareed_officiel</span>
+    <span data-i18n="footerText">أكاديمية الوريد التعليمية</span> — WhatsApp: <span dir="ltr">0562189734</span> — Telegram: <span dir="ltr">@elwareed_officiel</span>
   </footer>
 
+  <!-- زر واتساب ثابت في زاوية الشاشة -->
+  <a class="wa-fab" href="https://wa.me/213562189734" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+      <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.55 1.74 6.53L3 29l6.67-1.72A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm7.53 18.43c-.32.9-1.85 1.72-2.58 1.83-.69.1-1.56.14-2.51-.16-.58-.18-1.32-.43-2.27-.84-3.99-1.72-6.6-5.74-6.8-6.01-.2-.27-1.62-2.16-1.62-4.12 0-1.96 1.03-2.92 1.39-3.32.36-.4.8-.5 1.07-.5.27 0 .53 0 .77.01.25.01.58-.09.91.7.34.81 1.15 2.8 1.25 3 .1.2.17.44.03.71-.13.27-.2.44-.4.68-.2.24-.42.53-.6.71-.2.2-.41.42-.18.82.23.4 1.04 1.72 2.24 2.79 1.54 1.37 2.84 1.8 3.24 2 .4.2.64.17.88-.1.24-.27 1.01-1.18 1.28-1.58.27-.4.54-.34.91-.2.37.13 2.35 1.11 2.75 1.31.4.2.67.3.77.47.1.17.1.99-.22 1.89z"/>
+    </svg>
+    <span data-i18n="waFab">واتساب</span>
+  </a>
+
   <script>
+    const COUNTRIES = [
+      ["DZ", "الجزائر", "Algérie", "Algeria"],
+      ["SA", "السعودية", "Arabie saoudite", "Saudi Arabia"],
+      ["AE", "الإمارات", "Émirats arabes unis", "United Arab Emirates"],
+      ["EG", "مصر", "Égypte", "Egypt"],
+      ["MA", "المغرب", "Maroc", "Morocco"],
+      ["TN", "تونس", "Tunisie", "Tunisia"],
+      ["QA", "قطر", "Qatar", "Qatar"],
+      ["KW", "الكويت", "Koweït", "Kuwait"],
+      ["BH", "البحرين", "Bahreïn", "Bahrain"],
+      ["OM", "عُمان", "Oman", "Oman"],
+      ["JO", "الأردن", "Jordanie", "Jordan"],
+      ["LB", "لبنان", "Liban", "Lebanon"],
+      ["IQ", "العراق", "Irak", "Iraq"],
+      ["SY", "سوريا", "Syrie", "Syria"],
+      ["PS", "فلسطين", "Palestine", "Palestine"],
+      ["YE", "اليمن", "Yémen", "Yemen"],
+      ["LY", "ليبيا", "Libye", "Libya"],
+      ["SD", "السودان", "Soudan", "Sudan"],
+      ["MR", "موريتانيا", "Mauritanie", "Mauritania"],
+      ["DJ", "جيبوتي", "Djibouti", "Djibouti"],
+      ["KM", "جزر القمر", "Comores", "Comoros"],
+      ["SO", "الصومال", "Somalie", "Somalia"],
+      ["TR", "تركيا", "Turquie", "Turkey"],
+      ["FR", "فرنسا", "France", "France"],
+      ["BE", "بلجيكا", "Belgique", "Belgium"],
+      ["CH", "سويسرا", "Suisse", "Switzerland"],
+      ["CA", "كندا", "Canada", "Canada"],
+      ["US", "الولايات المتحدة", "États-Unis", "United States"],
+      ["GB", "المملكة المتحدة", "Royaume-Uni", "United Kingdom"],
+      ["DE", "ألمانيا", "Allemagne", "Germany"],
+      ["ES", "إسبانيا", "Espagne", "Spain"],
+      ["IT", "إيطاليا", "Italie", "Italy"],
+      ["NL", "هولندا", "Pays-Bas", "Netherlands"],
+      ["SE", "السويد", "Suède", "Sweden"],
+      ["NO", "النرويج", "Norvège", "Norway"],
+      ["DK", "الدنمارك", "Danemark", "Denmark"],
+      ["FI", "فنلندا", "Finlande", "Finland"],
+      ["PT", "البرتغال", "Portugal", "Portugal"],
+      ["AT", "النمسا", "Autriche", "Austria"],
+      ["IE", "أيرلندا", "Irlande", "Ireland"],
+      ["PL", "بولندا", "Pologne", "Poland"],
+      ["RO", "رومانيا", "Roumanie", "Romania"],
+      ["GR", "اليونان", "Grèce", "Greece"],
+      ["HU", "المجر", "Hongrie", "Hungary"],
+      ["CZ", "التشيك", "Tchéquie", "Czechia"],
+      ["SK", "سلوفاكيا", "Slovaquie", "Slovakia"],
+      ["BG", "بلغاريا", "Bulgarie", "Bulgaria"],
+      ["HR", "كرواتيا", "Croatie", "Croatia"],
+      ["RS", "صربيا", "Serbie", "Serbia"],
+      ["UA", "أوكرانيا", "Ukraine", "Ukraine"],
+      ["RU", "روسيا", "Russie", "Russia"],
+      ["MY", "ماليزيا", "Malaisie", "Malaysia"],
+      ["ID", "إندونيسيا", "Indonésie", "Indonesia"],
+      ["PK", "باكستان", "Pakistan", "Pakistan"],
+      ["IN", "الهند", "Inde", "India"],
+      ["BD", "بنغلاديش", "Bangladesh", "Bangladesh"],
+      ["CN", "الصين", "Chine", "China"],
+      ["JP", "اليابان", "Japon", "Japan"],
+      ["KR", "كوريا الجنوبية", "Corée du Sud", "South Korea"],
+      ["TH", "تايلاند", "Thaïlande", "Thailand"],
+      ["VN", "فيتنام", "Viêt Nam", "Vietnam"],
+      ["PH", "الفلبين", "Philippines", "Philippines"],
+      ["SG", "سنغافورة", "Singapour", "Singapore"],
+      ["AU", "أستراليا", "Australie", "Australia"],
+      ["NZ", "نيوزيلندا", "Nouvelle-Zélande", "New Zealand"],
+      ["BR", "البرازيل", "Brésil", "Brazil"],
+      ["AR", "الأرجنتين", "Argentine", "Argentina"],
+      ["MX", "المكسيك", "Mexique", "Mexico"],
+      ["CL", "تشيلي", "Chili", "Chile"],
+      ["CO", "كولومبيا", "Colombie", "Colombia"],
+      ["PE", "بيرو", "Pérou", "Peru"],
+      ["ZA", "جنوب إفريقيا", "Afrique du Sud", "South Africa"],
+      ["NG", "نيجيريا", "Nigéria", "Nigeria"],
+      ["KE", "كينيا", "Kenya", "Kenya"],
+      ["SN", "السنغال", "Sénégal", "Senegal"],
+      ["ML", "مالي", "Mali", "Mali"],
+      ["NE", "النيجر", "Niger", "Niger"],
+      ["TD", "تشاد", "Tchad", "Chad"],
+      ["ET", "إثيوبيا", "Éthiopie", "Ethiopia"],
+      ["GH", "غانا", "Ghana", "Ghana"],
+      ["CI", "ساحل العاج", "Côte d'Ivoire", "Ivory Coast"],
+      ["CM", "الكاميرون", "Cameroun", "Cameroon"],
+      ["TZ", "تنزانيا", "Tanzanie", "Tanzania"],
+      ["UG", "أوغندا", "Ouganda", "Uganda"],
+      ["AF", "أفغانستان", "Afghanistan", "Afghanistan"],
+      ["AL", "ألبانيا", "Albanie", "Albania"],
+      ["AD", "أندورا", "Andorre", "Andorra"],
+      ["AO", "أنغولا", "Angola", "Angola"],
+      ["AG", "أنتيغوا وباربودا", "Antigua-et-Barbuda", "Antigua and Barbuda"],
+      ["AM", "أرمينيا", "Arménie", "Armenia"],
+      ["AZ", "أذربيجان", "Azerbaïdjan", "Azerbaijan"],
+      ["BS", "الباهاما", "Bahamas", "Bahamas"],
+      ["BB", "بربادوس", "Barbade", "Barbados"],
+      ["BY", "بيلاروسيا", "Biélorussie", "Belarus"],
+      ["BZ", "بليز", "Belize", "Belize"],
+      ["BJ", "بنين", "Bénin", "Benin"],
+      ["BT", "بوتان", "Bhoutan", "Bhutan"],
+      ["BO", "بوليفيا", "Bolivie", "Bolivia"],
+      ["BA", "البوسنة والهرسك", "Bosnie-Herzégovine", "Bosnia and Herzegovina"],
+      ["BW", "بوتسوانا", "Botswana", "Botswana"],
+      ["BN", "بروناي", "Brunei", "Brunei"],
+      ["BF", "بوركينا فاسو", "Burkina Faso", "Burkina Faso"],
+      ["BI", "بوروندي", "Burundi", "Burundi"],
+      ["CV", "الرأس الأخضر", "Cap-Vert", "Cabo Verde"],
+      ["KH", "كمبوديا", "Cambodge", "Cambodia"],
+      ["CF", "إفريقيا الوسطى", "Centrafrique", "Central African Republic"],
+      ["CR", "كوستاريكا", "Costa Rica", "Costa Rica"],
+      ["CU", "كوبا", "Cuba", "Cuba"],
+      ["CY", "قبرص", "Chypre", "Cyprus"],
+      ["CD", "الكونغو الديمقراطية", "RD Congo", "DR Congo"],
+      ["CG", "الكونغو", "Congo", "Republic of the Congo"],
+      ["DM", "دومينيكا", "Dominique", "Dominica"],
+      ["DO", "الدومينيكان", "République dominicaine", "Dominican Republic"],
+      ["EC", "الإكوادور", "Équateur", "Ecuador"],
+      ["SV", "السلفادور", "Salvador", "El Salvador"],
+      ["GQ", "غينيا الاستوائية", "Guinée équatoriale", "Equatorial Guinea"],
+      ["ER", "إريتريا", "Érythrée", "Eritrea"],
+      ["EE", "إستونيا", "Estonie", "Estonia"],
+      ["SZ", "إسواتيني", "Eswatini", "Eswatini"],
+      ["FJ", "فيجي", "Fidji", "Fiji"],
+      ["GA", "الغابون", "Gabon", "Gabon"],
+      ["GM", "غامبيا", "Gambie", "Gambia"],
+      ["GE", "جورجيا", "Géorgie", "Georgia"],
+      ["GD", "غرينادا", "Grenade", "Grenada"],
+      ["GT", "غواتيمالا", "Guatemala", "Guatemala"],
+      ["GN", "غينيا", "Guinée", "Guinea"],
+      ["GW", "غينيا بيساو", "Guinée-Bissau", "Guinea-Bissau"],
+      ["GY", "غيانا", "Guyana", "Guyana"],
+      ["HT", "هايتي", "Haïti", "Haiti"],
+      ["HN", "هندوراس", "Honduras", "Honduras"],
+      ["IS", "آيسلندا", "Islande", "Iceland"],
+      ["IR", "إيران", "Iran", "Iran"],
+      ["IL", "إسرائيل", "Israël", "Israel"],
+      ["JM", "جامايكا", "Jamaïque", "Jamaica"],
+      ["KZ", "كازاخستان", "Kazakhstan", "Kazakhstan"],
+      ["KI", "كيريباتي", "Kiribati", "Kiribati"],
+      ["KP", "كوريا الشمالية", "Corée du Nord", "North Korea"],
+      ["XK", "كوسوفو", "Kosovo", "Kosovo"],
+      ["KG", "قيرغيزستان", "Kirghizistan", "Kyrgyzstan"],
+      ["LA", "لاوس", "Laos", "Laos"],
+      ["LV", "لاتفيا", "Lettonie", "Latvia"],
+      ["LS", "ليسوتو", "Lesotho", "Lesotho"],
+      ["LR", "ليبيريا", "Libéria", "Liberia"],
+      ["LI", "ليختنشتاين", "Liechtenstein", "Liechtenstein"],
+      ["LT", "ليتوانيا", "Lituanie", "Lithuania"],
+      ["LU", "لوكسمبورغ", "Luxembourg", "Luxembourg"],
+      ["MG", "مدغشقر", "Madagascar", "Madagascar"],
+      ["MW", "ملاوي", "Malawi", "Malawi"],
+      ["MV", "المالديف", "Maldives", "Maldives"],
+      ["MT", "مالطا", "Malte", "Malta"],
+      ["MH", "جزر مارشال", "Îles Marshall", "Marshall Islands"],
+      ["MU", "موريشيوس", "Maurice", "Mauritius"],
+      ["FM", "ميكرونيزيا", "Micronésie", "Micronesia"],
+      ["MD", "مولدوفا", "Moldavie", "Moldova"],
+      ["MC", "موناكو", "Monaco", "Monaco"],
+      ["MN", "منغوليا", "Mongolie", "Mongolia"],
+      ["ME", "الجبل الأسود", "Monténégro", "Montenegro"],
+      ["MZ", "موزمبيق", "Mozambique", "Mozambique"],
+      ["MM", "ميانمار", "Myanmar", "Myanmar"],
+      ["NA", "ناميبيا", "Namibie", "Namibia"],
+      ["NR", "ناورو", "Nauru", "Nauru"],
+      ["NP", "نيبال", "Népal", "Nepal"],
+      ["NI", "نيكاراغوا", "Nicaragua", "Nicaragua"],
+      ["MK", "مقدونيا الشمالية", "Macédoine du Nord", "North Macedonia"],
+      ["PW", "بالاو", "Palaos", "Palau"],
+      ["PA", "بنما", "Panama", "Panama"],
+      ["PG", "بابوا غينيا الجديدة", "Papouasie-Nouvelle-Guinée", "Papua New Guinea"],
+      ["PY", "باراغواي", "Paraguay", "Paraguay"],
+      ["RW", "رواندا", "Rwanda", "Rwanda"],
+      ["KN", "سانت كيتس ونيفيس", "Saint-Christophe-et-Niévès", "Saint Kitts and Nevis"],
+      ["LC", "القديسة لوسيا", "Sainte-Lucie", "Saint Lucia"],
+      ["VC", "سانت فنسنت والغرينادين", "Saint-Vincent-et-les-Grenadines", "Saint Vincent and the Grenadines"],
+      ["WS", "ساموا", "Samoa", "Samoa"],
+      ["SM", "سان مارينو", "Saint-Marin", "San Marino"],
+      ["ST", "ساو تومي وبرينسيب", "Sao Tomé-et-Principe", "Sao Tome and Principe"],
+      ["SC", "سيشل", "Seychelles", "Seychelles"],
+      ["SL", "سيراليون", "Sierra Leone", "Sierra Leone"],
+      ["SK", "سلوفاكيا", "Slovaquie", "Slovakia"],
+      ["SI", "سلوفينيا", "Slovénie", "Slovenia"],
+      ["SB", "جزر سليمان", "Îles Salomon", "Solomon Islands"],
+      ["LK", "سريلانكا", "Sri Lanka", "Sri Lanka"],
+      ["SR", "سورينام", "Suriname", "Suriname"],
+      ["TJ", "طاجيكستان", "Tadjikistan", "Tajikistan"],
+      ["TL", "تيمور الشرقية", "Timor oriental", "Timor-Leste"],
+      ["TG", "توغو", "Togo", "Togo"],
+      ["TO", "تونغا", "Tonga", "Tonga"],
+      ["TT", "ترينيداد وتوباغو", "Trinité-et-Tobago", "Trinidad and Tobago"],
+      ["TM", "تركمانستان", "Turkménistan", "Turkmenistan"],
+      ["TV", "توفالو", "Tuvalu", "Tuvalu"],
+      ["UY", "الأوروغواي", "Uruguay", "Uruguay"],
+      ["UZ", "أوزبكستان", "Ouzbékistan", "Uzbekistan"],
+      ["VU", "فانواتو", "Vanuatu", "Vanuatu"],
+      ["VA", "الفاتيكان", "Vatican", "Vatican City"],
+      ["VE", "فنزويلا", "Venezuela", "Venezuela"],
+      ["ZM", "زامبيا", "Zambie", "Zambia"],
+      ["ZW", "زيمبابوي", "Zimbabwe", "Zimbabwe"]
+    ];
+
+    const I18N = {
+      ar: {
+        dir: "rtl",
+        brandTitle: "أكاديمية الوريد التعليمية",
+        pill: "التسجيل متاح للجزائر وجميع دول العالم · دراسة عن بُعد",
+        heroTitle: "نرتقي بالهمم في رحاب القرآن الكريم والعلوم الشرعية",
+        heroDesc: "أكاديمية تعليمية متخصصة في تحفيظ القرآن الكريم بالقراءات والروايات المتواترة، وإعداد مرشدي الحج والعمرة بإشراف نخبة من الأساتذة المتقنين.",
+        ctaRegister: "سجّل الآن في دفعة 2027",
+        ctaTelegram: "المجموعة العامة على تلغرام",
+        statIg: "متابع على إنستغرام",
+        statFb: "متابع على فيسبوك",
+        statYearNum: "سنة واحدة",
+        statYearLabel: "مدة مشروع ختم القرآن الكريم",
+        statUmrahNum: "3 عمرات",
+        statUmrahLabel: "جوائز مجانية لأول ثلاث خاتمات",
+        statRiwayatNum: "3 روايات",
+        statRiwayatLabel: "ورش · حفص · قالون",
+        projectBanner: "مشروع ختم القرآن الكريم في سنة واحدة",
+        prizeTitle: "🏆 جائزة كبرى للمتميزات: عمرة مجانية لأول 3 خاتمات",
+        prizeDesc: "فرصة استثنائية لختم كتاب الله كاملاً في 12 شهراً من الحفظ والمتابعة بعد إتمام مرحلة التجويد، وتتويج الأوائل بعمرة هدية.",
+        khatmHeading: "شرح تفصيلي لدورة مشروع الختم",
+        khatmDesc: "يبدأ مشروع الختم بمرحلة تمهيدية تدرس فيها الطالبة أحكام التجويد من الصفر لمدة تقارب شهر إلى شهر ونصف، ثم تجتاز امتحاناً في أحكام التجويد؛ وإذا تحصلت على علامة تفوق 70% تنتقل مباشرة إلى مشروع الختم، حيث تحفظ القرآن الكريم مع أستاذة مباشرة وتصحح لها الأستاذة التلاوة لمدة سنة كاملة تختم فيها القرآن، وإذا كانت من الثلاث الأوائل تحصل على عمرة هدية.",
+        feat1: "المرحلة التمهيدية: دراسة أحكام التجويد من الصفر لمدة شهر إلى شهر ونصف تقريباً.",
+        feat2: "شرط الانتقال: اجتياز امتحان أحكام التجويد والحصول على علامة فوق 70%.",
+        feat3: "مرحلة الختم: حفظ القرآن مع أستاذة مباشرة وتصحيح التلاوة لمدة سنة كاملة لختم القرآن.",
+        feat4: "الجائزة: عمرة هدية لأول 3 خاتمات.",
+        featRiwayat: "إتاحة الحفظ عن بُعد بروايات:",
+        warsh: "ورش عن نافع",
+        hafs: "حفص عن عاصم",
+        qalun: "قالون عن نافع",
+        featGlobal: "التسجيل متاح للطلبة من داخل الجزائر ومن كافة دول العالم.",
+        coursesHeading: "البرامج والدورات التكوينية",
+        tagKhatm: "البرنامج القرآني",
+        courseKhatmTitle: "مشروع الختم",
+        courseKhatmDesc: "يبدأ بدراسة أحكام التجويد من الصفر (شهر إلى شهر ونصف) ثم امتحان فوق 70% للانتقال إلى الحفظ وتصحيح التلاوة مع أستاذة لمدة سنة كاملة، مع عمرة هدية لأول 3 خاتمات.",
+        btnKhatm: "التسجيل في مشروع الختم",
+        tagGuide: "تكوين وتأهيل",
+        courseGuideTitle: "دورة مرشد حج وعمرة",
+        courseGuideDesc: "دورة شاملة لتأهيل المرشدين والمرشدات في فقه الحج والعمرة، وإدارة الأفواج، والإسعافات الأولية، ومهارات التواصل والإرشاد الميداني.",
+        btnGuide: "التسجيل في الدورة",
+        adminHeading: "إدارة الأكاديمية",
+        adminDirector: "تحت إشراف المديرة: الأستاذة غدير زنيمي",
+        adminDesc: "نسعى في أكاديمية الوريد التعليمية إلى الجمع بين الأصالة الشرعية في التلقي والإتقان، وبين الأساليب التعليمية الحديثة التي تتيح لكل طالب علم أو راغب في حفظ كتاب الله الوصول إلى هدفه أينما كان.",
+        formTitle: "استمارة التسجيل الأولي",
+        labelName: "الاسم الكامل",
+        phName: "أدخل اسمك الكامل",
+        labelProgram: "البرنامج المطلوب",
+        optKhatm: "مشروع الختم",
+        optGuide: "دورة مرشد حج وعمرة",
+        labelCountry: "البلد (ابحث عن دولتك)",
+        phCountrySearch: "اكتب اسم الدولة للبحث...",
+        btnSubmit: "إرسال طلب التسجيل عبر واتساب",
+        footerText: "أكاديمية الوريد التعليمية",
+        waFab: "واتساب",
+        countryCount: (n) => `عدد الدول المعروضة: ${n}`,
+        waGreeting: (name, program, country) =>
+          `السلام عليكم، أرغب في التسجيل في أكاديمية الوريد.\nالاسم: ${name}\nالبرنامج: ${program}\nالبلد: ${country}`,
+        waQuick: (program) => `السلام عليكم، أرغب في التسجيل في ${program} بأكاديمية الوريد.`
+      },
+      fr: {
+        dir: "ltr",
+        brandTitle: "Académie El Wareed",
+        pill: "Inscription ouverte pour l'Algérie et le monde entier · À distance",
+        heroTitle: "Élever les ambitions dans le Coran et les sciences islamiques",
+        heroDesc: "Académie dédiée à la mémorisation du Coran selon les lectures authentiques et à la formation de guides du Hajj et de la Omra.",
+        ctaRegister: "S'inscrire — Promotion 2027",
+        ctaTelegram: "Groupe Telegram officiel",
+        statIg: "abonnés sur Instagram",
+        statFb: "abonnés sur Facebook",
+        statYearNum: "1 an",
+        statYearLabel: "durée du Projet Khatm",
+        statUmrahNum: "3 Omras",
+        statUmrahLabel: "offertes aux 3 premières diplômées",
+        statRiwayatNum: "3 Riwayat",
+        statRiwayatLabel: "Warch · Hafs · Qaloun",
+        projectBanner: "Projet Khatm du Coran en un an",
+        prizeTitle: "🏆 Grand prix : une Omra offerte aux 3 premières",
+        prizeDesc: "Terminez le Coran en 12 mois de mémorisation et de suivi après la phase de Tajwid, avec une Omra offerte aux 3 premières.",
+        khatmHeading: "Présentation détaillée du Projet Khatm",
+        khatmDesc: "Le Projet Khatm débute par une phase préparatoire d'environ 1 à 1,5 mois pour étudier le Tajwid depuis zéro, suivie d'un examen. Avec plus de 70 %, l'étudiante intègre le suivi direct avec une enseignante pendant 1 an pour terminer le Coran, avec une Omra offerte aux 3 premières.",
+        feat1: "Phase préparatoire : étude du Tajwid depuis zéro (environ 1 à 1,5 mois).",
+        feat2: "Passage : réussir l'examen de Tajwid avec une note supérieure à 70 %.",
+        feat3: "Phase Khatm : mémorisation et correction directe avec une enseignante pendant 1 an.",
+        feat4: "Récompense : une Omra offerte aux 3 premières.",
+        featRiwayat: "Mémorisation à distance disponible en :",
+        warsh: "Warch 'an Nafi'",
+        hafs: "Hafs 'an 'Asim",
+        qalun: "Qaloun 'an Nafi'",
+        featGlobal: "Inscription ouverte en Algérie et dans le monde entier.",
+        coursesHeading: "Programmes et formations",
+        tagKhatm: "Programme coranique",
+        courseKhatmTitle: "Projet Khatm",
+        courseKhatmDesc: "Tajwid de zéro (1 à 1,5 mois), examen > 70 %, puis 1 an de mémorisation et correction avec une enseignante. Omra offerte aux 3 premières.",
+        btnKhatm: "S'inscrire au Projet Khatm",
+        tagGuide: "Formation",
+        courseGuideTitle: "Formation Guide Hajj & Omra",
+        courseGuideDesc: "Formation complète en jurisprudence du Hajj et de la Omra, gestion des groupes, premiers secours et accompagnement.",
+        btnGuide: "S'inscrire à la formation",
+        adminHeading: "Direction de l'académie",
+        adminDirector: "Sous la direction de : Mme Ghadir Zenimi",
+        adminDesc: "À l'Académie El Wareed, nous allions authenticité de la transmission et méthodes modernes pour permettre à chacun d'apprendre où qu'il soit.",
+        formTitle: "Formulaire de pré-inscription",
+        labelName: "Nom complet",
+        phName: "Entrez votre nom complet",
+        labelProgram: "Programme souhaité",
+        optKhatm: "Projet Khatm",
+        optGuide: "Formation Guide Hajj & Omra",
+        labelCountry: "Pays (recherchez votre pays)",
+        phCountrySearch: "Tapez le nom du pays...",
+        btnSubmit: "Envoyer l'inscription via WhatsApp",
+        footerText: "Académie El Wareed",
+        waFab: "WhatsApp",
+        countryCount: (n) => `Pays affichés : ${n}`,
+        waGreeting: (name, program, country) =>
+          `Bonjour, je souhaite m'inscrire à l'Académie El Wareed.\nNom : ${name}\nProgramme : ${program}\nPays : ${country}`,
+        waQuick: (program) => `Bonjour, je souhaite m'inscrire au programme ${program} à l'Académie El Wareed.`
+      },
+      en: {
+        dir: "ltr",
+        brandTitle: "El Wareed Academy",
+        pill: "Open for Algeria & worldwide · Online learning",
+        heroTitle: "Elevating Aspirations in the Quran & Islamic Sciences",
+        heroDesc: "An academy dedicated to Quran memorization in authentic recitations and training Hajj & Umrah guides with qualified instructors.",
+        ctaRegister: "Register Now — 2027 Cohort",
+        ctaTelegram: "Official Telegram Group",
+        statIg: "followers on Instagram",
+        statFb: "followers on Facebook",
+        statYearNum: "1 Year",
+        statYearLabel: "Khatm Project duration",
+        statUmrahNum: "3 Umrahs",
+        statUmrahLabel: "free gifts for the top 3 completers",
+        statRiwayatNum: "3 Riwayat",
+        statRiwayatLabel: "Warsh · Hafs · Qalun",
+        projectBanner: "Quran Khatm Project in One Year",
+        prizeTitle: "🏆 Grand Prize: Free Umrah for the Top 3 Completers",
+        prizeDesc: "Complete the Quran in 12 months of direct recitation and follow-up after Tajwid, with a gift Umrah for the top three.",
+        khatmHeading: "Detailed Guide to the Khatm Project",
+        khatmDesc: "The Khatm Project starts with ~1 to 1.5 months studying Tajwid from scratch, followed by a Tajwid exam. Scoring above 70% advances the student to direct 1-year Quran memorization and correction with a teacher, with a gift Umrah for the top 3.",
+        feat1: "Preparatory phase: Tajwid from scratch (~1 to 1.5 months).",
+        feat2: "Advancement requirement: pass the Tajwid exam above 70%.",
+        feat3: "Khatm phase: 1 full year of direct memorization & correction with a teacher.",
+        feat4: "Reward: gift Umrah for the top 3 completers.",
+        featRiwayat: "Online memorization available in:",
+        warsh: "Warsh 'an Nafi'",
+        hafs: "Hafs 'an 'Asim",
+        qalun: "Qalun 'an Nafi'",
+        featGlobal: "Open for students in Algeria and worldwide.",
+        coursesHeading: "Programs & Courses",
+        tagKhatm: "Quran Program",
+        courseKhatmTitle: "Khatm Project",
+        courseKhatmDesc: "Tajwid from scratch (1–1.5 months), exam > 70%, then 1 year of live memorization & correction. Gift Umrah for top 3.",
+        btnKhatm: "Register for Khatm Project",
+        tagGuide: "Training",
+        courseGuideTitle: "Hajj & Umrah Guide Course",
+        courseGuideDesc: "Comprehensive training in Hajj & Umrah jurisprudence, group management, first aid, and field guidance.",
+        btnGuide: "Register for Course",
+        adminHeading: "Academy Leadership",
+        adminDirector: "Directed by: Ms. Ghadir Zenimi",
+        adminDesc: "At El Wareed Academy, we combine authentic scholarship with modern online tools so learners can reach their goals anywhere.",
+        formTitle: "Pre-Registration Form",
+        labelName: "Full Name",
+        phName: "Enter your full name",
+        labelProgram: "Selected Program",
+        optKhatm: "Khatm Project",
+        optGuide: "Hajj & Umrah Guide Course",
+        labelCountry: "Country (search your country)",
+        phCountrySearch: "Type a country name to search...",
+        btnSubmit: "Send Registration via WhatsApp",
+        footerText: "El Wareed Academy",
+        waFab: "WhatsApp",
+        countryCount: (n) => `Countries shown: ${n}`,
+        waGreeting: (name, program, country) =>
+          `Hello, I would like to register at El Wareed Academy.\nName: ${name}\nProgram: ${program}\nCountry: ${country}`,
+        waQuick: (program) => `Hello, I would like to register for ${program} at El Wareed Academy.`
+      }
+    };
+
+    let currentLang = "ar";
+
+    function countryLabel(entry, lang) {
+      if (lang === "fr") return entry[2];
+      if (lang === "en") return entry[3];
+      return entry[1];
+    }
+
+    function populateCountries(filterText = "") {
+      const select = document.getElementById("country");
+      const previousValue = select.value || "DZ";
+      const q = filterText.trim().toLowerCase();
+
+      const matches = COUNTRIES.filter((c) => {
+        const ar = c[1].toLowerCase();
+        const fr = c[2].toLowerCase();
+        const en = c[3].toLowerCase();
+        return !q || ar.includes(q) || fr.includes(q) || en.includes(q);
+      });
+
+      select.innerHTML = "";
+      matches.forEach((c) => {
+        const opt = document.createElement("option");
+        opt.value = c[0];
+        opt.textContent = countryLabel(c, currentLang);
+        select.appendChild(opt);
+      });
+
+      if (matches.some((c) => c[0] === previousValue)) {
+        select.value = previousValue;
+      } else if (matches.length > 0) {
+        select.value = matches[0][0];
+      }
+
+      document.getElementById("countryCount").textContent = I18N[currentLang].countryCount(matches.length);
+    }
+
+    function filterCountries() {
+      populateCountries(document.getElementById("countrySearch").value);
+    }
+
+    function updateWhatsAppLinks() {
+      const dict = I18N[currentLang];
+      document.querySelectorAll("[data-wa-program]").forEach((el) => {
+        const prog = el.getAttribute("data-wa-program");
+        el.href = `https://wa.me/213562189734?text=${encodeURIComponent(dict.waQuick(prog))}`;
+      });
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      const dict = I18N[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = dict.dir;
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (typeof dict[key] === "string") {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll("[data-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-placeholder");
+        if (typeof dict[key] === "string") {
+          el.placeholder = dict[key];
+        }
+      });
+
+      filterCountries();
+      updateWhatsAppLinks();
+    }
+
     function sendToWhatsApp(e) {
       e.preventDefault();
       const name = document.getElementById("fullName").value.trim();
       const program = document.getElementById("program").value;
-      const country = document.getElementById("country").value.trim();
-      const msg = `السلام عليكم، أرغب في التسجيل في أكاديمية الوريد.\nالاسم: ${name}\nالبرنامج: ${program}\nالبلد: ${country}`;
+      const select = document.getElementById("country");
+      const countryText = select.options[select.selectedIndex]?.textContent || "الجزائر";
+      const msg = I18N[currentLang].waGreeting(name, program, countryText);
       window.open(`https://wa.me/213562189734?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     }
+
+    setLang("ar");
   </script>
 </body>
 </html>
