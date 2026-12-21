@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>أكاديمية الوريد | El Wareed Online Academy</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --crimson: #9A2A2A;
@@ -25,7 +22,7 @@
     }
 
     body {
-      font-family: "Cairo", sans-serif;
+      font-family: "Tahoma", "Arial", sans-serif;
       background-color: var(--cream);
       color: var(--ink);
       line-height: 1.7;
@@ -75,8 +72,7 @@
 
     .brand-sub {
       font-size: 0.85rem;
-      opacity: 0.9;
-      letter-spacing: 0.4px;
+      opacity: 0.92;
     }
 
     .btn {
@@ -85,15 +81,8 @@
       font-weight: 700;
       border-radius: 8px;
       padding: 12px 22px;
-      transition: transform 0.15s ease, opacity 0.15s ease;
       cursor: pointer;
       border: none;
-      font-family: inherit;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-      opacity: 0.95;
     }
 
     .btn-cream {
@@ -113,22 +102,22 @@
     }
 
     .hero {
-      padding: 56px 0;
+      padding: 48px 0;
       display: grid;
       grid-template-columns: 1.35fr 0.65fr;
-      gap: 32px;
+      gap: 28px;
       align-items: center;
     }
 
     .hero h1 {
-      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
       font-weight: 800;
       margin-bottom: 12px;
     }
 
     .hero p {
-      font-size: 1.1rem;
-      margin-bottom: 24px;
+      font-size: 1.08rem;
+      margin-bottom: 22px;
       color: #F4EAE1;
     }
 
@@ -141,7 +130,7 @@
     .hero-card {
       background-color: var(--teal);
       color: var(--cream);
-      padding: 24px;
+      padding: 22px;
       border-radius: 14px;
       border: 1px solid rgba(233, 219, 207, 0.25);
       text-align: center;
@@ -156,17 +145,12 @@
       background-color: var(--crimson);
     }
 
-    .hero-card .en-name {
-      font-weight: 700;
-      font-size: 1rem;
-    }
-
     section {
-      padding: 52px 0;
+      padding: 44px 0;
     }
 
     .section-title {
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       font-weight: 800;
       color: var(--teal);
       margin-bottom: 8px;
@@ -174,7 +158,7 @@
 
     .section-lead {
       color: var(--muted);
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .courses-grid {
@@ -188,15 +172,15 @@
       border: 1px solid rgba(30, 79, 78, 0.16);
       border-top: 4px solid var(--crimson);
       border-radius: 12px;
-      padding: 24px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
+      gap: 16px;
     }
 
     .course-card h3 {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 800;
       color: var(--teal);
       margin-bottom: 8px;
@@ -212,12 +196,12 @@
       border: 1px solid rgba(30, 79, 78, 0.2);
       border-right: 6px solid var(--ochre);
       border-radius: 14px;
-      padding: 28px;
+      padding: 24px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 18px;
     }
 
     .phone-pill {
@@ -230,4 +214,49 @@
     footer {
       background-color: var(--teal);
       color: var(--cream);
-      padding: 
+      padding: 22px 0;
+      margin-top: 24px;
+      font-size: 0.92rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 34px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img src="./logo.jpg" alt="شعار أكاديمية الوريد" onerror="this.style.display='none'" />
+        <div>
+          <div class="brand-title">أكاديمية الوريد</div>
+          <div class="brand-sub">EL WAREED ONLINE ACADEMY</div>
+        </div>
+      </div>
+      <a class="btn btn-cream" href="#register">التسجيل عبر واتساب</a>
+    </div>
+
+    <div class="container hero">
+      <div>
+        <h1>أكاديمية الوريد</h1>
+        <p>تعليم قرآني وشرعي عن بُعد، مع مسارات تدريبية وتكوينية للطلبة.</p>
+        <div class="hero-actions">
+          <a class="btn btn-cream" href="https://wa.me/213562189734?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%84%D9%88%D8%B1%D9%8A%D8%AF" target="_blank" rel="noopener">
+            تواصل للتسجيل (واتساب)
+          </a>
+          <a class="btn btn-teal" href="https://t.me/elwareedac_bot" target="_blank" rel="noopener">
+            بوت التسجيل على تيليغرام
+          </a>
+        </div>
