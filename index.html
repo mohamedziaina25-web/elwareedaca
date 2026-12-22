@@ -485,14 +485,14 @@
           <span class="tag" data-i18n="tagKhatm">البرنامج القرآني</span>
           <h3 data-i18n="courseKhatmTitle">مشروع الختم</h3>
           <p data-i18n="courseKhatmDesc">يبدأ بدراسة أحكام التجويد من الصفر (شهر إلى شهر ونصف) ثم امتحان فوق 70% للانتقال إلى الحفظ وتصحيح التلاوة مع أستاذة لمدة سنة كاملة، مع عمرة هدية لأول 3 خاتمات.</p>
-          <a class="btn btn-teal" data-wa-program="مشروع الختم" href="https://wa.me/213562189734" target="_blank" rel="noopener" data-i18n="btnKhatm">التسجيل في مشروع الختم</a>
+          <a class="btn btn-teal" data-wa-program="مشروع الختم" href="https://wa.me/213797123210" target="_blank" rel="noopener" data-i18n="btnKhatm">التسجيل في مشروع الختم</a>
         </article>
 
         <article class="course-card">
           <span class="tag" data-i18n="tagGuide">تكوين وتأهيل</span>
           <h3 data-i18n="courseGuideTitle">دورة مرشد حج وعمرة</h3>
           <p data-i18n="courseGuideDesc">دورة شاملة لتأهيل المرشدين والمرشدات في فقه الحج والعمرة، وإدارة الأفواج، والإسعافات الأولية، ومهارات التواصل والإرشاد الميداني.</p>
-          <a class="btn btn-teal" data-wa-program="دورة مرشد حج وعمرة" href="https://wa.me/213562189734" target="_blank" rel="noopener" data-i18n="btnGuide">التسجيل في الدورة</a>
+          <a class="btn btn-teal" data-wa-program="دورة مرشد حج وعمرة" href="https://wa.me/213797123210" target="_blank" rel="noopener" data-i18n="btnGuide">التسجيل في الدورة</a>
         </article>
       </div>
     </section>
@@ -529,11 +529,11 @@
   </main>
 
   <footer>
-    <span data-i18n="footerText">أكاديمية الوريد التعليمية</span> — WhatsApp: <span dir="ltr">0562189734</span> — Telegram: <span dir="ltr">@elwareed_officiel</span>
+    <span data-i18n="footerText">أكاديمية الوريد التعليمية</span> — WhatsApp: <span dir="ltr">+213797123210</span> — Telegram: <span dir="ltr">@elwareed_officiel</span>
   </footer>
 
-  <!-- زر واتساب ثابت في زاوية الشاشة -->
-  <a class="wa-fab" href="https://wa.me/213562189734" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <!-- زر واتساب ثابت في أسفل زاوية الشاشة -->
+  <a class="wa-fab" href="https://wa.me/213797123210" target="_blank" rel="noopener" aria-label="WhatsApp">
     <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
       <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.55 1.74 6.53L3 29l6.67-1.72A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm7.53 18.43c-.32.9-1.85 1.72-2.58 1.83-.69.1-1.56.14-2.51-.16-.58-.18-1.32-.43-2.27-.84-3.99-1.72-6.6-5.74-6.8-6.01-.2-.27-1.62-2.16-1.62-4.12 0-1.96 1.03-2.92 1.39-3.32.36-.4.8-.5 1.07-.5.27 0 .53 0 .77.01.25.01.58-.09.91.7.34.81 1.15 2.8 1.25 3 .1.2.17.44.03.71-.13.27-.2.44-.4.68-.2.24-.42.53-.6.71-.2.2-.41.42-.18.82.23.4 1.04 1.72 2.24 2.79 1.54 1.37 2.84 1.8 3.24 2 .4.2.64.17.88-.1.24-.27 1.01-1.18 1.28-1.58.27-.4.54-.34.91-.2.37.13 2.35 1.11 2.75 1.31.4.2.67.3.77.47.1.17.1.99-.22 1.89z"/>
     </svg>
@@ -962,7 +962,7 @@
       const dict = I18N[currentLang];
       document.querySelectorAll("[data-wa-program]").forEach((el) => {
         const prog = el.getAttribute("data-wa-program");
-        el.href = `https://wa.me/213562189734?text=${encodeURIComponent(dict.waQuick(prog))}`;
+        el.href = `https://wa.me/213797123210?text=${encodeURIComponent(dict.waQuick(prog))}`;
       });
     }
 
@@ -1001,7 +1001,7 @@
       const select = document.getElementById("country");
       const countryText = select.options[select.selectedIndex]?.textContent || "الجزائر";
       const msg = I18N[currentLang].waGreeting(name, program, countryText);
-      window.open(`https://wa.me/213562189734?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      window.open(`https://wa.me/213797123210?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     }
 
     setLang("ar");
